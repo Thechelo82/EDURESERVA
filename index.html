@@ -54,38 +54,161 @@
       <article class="auth-card slide-up">
         <h2>Iniciar sesión</h2>
         <p class="muted">Consultá disponibilidad y reservá Biblioteca, Auditorio o Aula Digital.</p>
-        <form id="form-login" class="form">
+        <div class="auth-espacios" aria-hidden="true">
+          <img src="espacio-biblioteca.svg" alt="">
+          <img src="espacio-auditorio.svg" alt="">
+          <img src="espacio-aula-digital.svg" alt="">
+        </div>
+
+        <!-- Solo inicio de sesión. Las cuentas nuevas las crea el administrador. -->
+        <form id="form-login" class="form" autocomplete="on">
           <label>
             Correo institucional
-            <input type="email" name="email" required autocomplete="username" placeholder="profe@escuela.edu">
+            <input type="email" name="email" required placeholder="correo@escuela.edu" autocomplete="username">
           </label>
           <label>
             Contraseña
-            <input type="password" name="password" required autocomplete="current-password" placeholder="••••••">
+            <input type="password" name="password" required minlength="6" placeholder="Tu contraseña" autocomplete="current-password">
           </label>
           <button type="submit" class="btn btn-primary">Entrar</button>
-          <p id="login-error" class="mensaje error" role="alert" hidden></p>
         </form>
+
+        <p id="auth-mensaje" class="mensaje" role="status"></p>
       </article>
     </section>
 
     <!-- =================================================================
-         APLICACIÓN (solo visible con sesión)
+         DASHBOARD: se muestra tras el login. El JS oculta/muestra bloques
+         según el rol (profesor vs encargado).
          ================================================================= -->
-    <section id="vista-app" class="vista hidden" hidden aria-label="Aplicación">
-      <nav class="tabs" id="tabs" role="tablist"></nav>
-      <div id="panel" class="panel" role="tabpanel"></div>
+    <section id="vista-app" class="vista hidden" hidden aria-label="Panel principal">
+      <article id="tarjeta-avisos" class="panel avisos-card slide-up">
+        <div class="avisos-cabecera">
+          <h3 class="section-title" style="margin:0">Notificaciones recientes</h3>
+          <span id="avisos-contador" class="muted"></span>
+          <button type="button" id="marcar-leidas-tarjeta" class="btn btn-ghost btn-sm">Marcar leídas</button>
+        </div>
+        <p class="muted">Solicitudes, respuestas y comentarios sobre problemas en las aulas, según tu rol.</p>
+        <div id="lista-avisos" class="lista-reservas"></div>
+      </article>
+
+      <div class="page-intro slide-up">
+        <div>
+          <h2 id="saludo">Panel</h2>
+          <p id="bajada" class="muted">Elegí el turno, la fecha y el módulo para ver cada espacio.</p>
+        </div>
+      </div>
+
+      <!-- Fecha, turno y módulo. Los módulos cambian según el turno. -->
+      <form id="form-filtros" class="filtros slide-up">
+        <label>
+          Fecha
+          <input type="date" id="filtro-fecha" name="fecha" required>
+        </label>
+        <label>
+          Turno
+          <select id="filtro-turno" name="turno" required>
+            <option value="manana">Turno mañana</option>
+            <option value="tarde">Turno tarde</option>
+          </select>
+        </label>
+        <label>
+          Módulo
+          <select id="filtro-modulo" name="modulo" required></select>
+        </label>
+        <button type="submit" class="btn btn-primary">Consultar</button>
+      </form>
+
+      <!-- Tarjetas de Biblioteca, Auditorio y Aula Digital -->
+      <section aria-label="Espacios escolares">
+        <h3 class="section-title">Espacios</h3>
+        <div id="grid-aulas" class="grid-aulas"></div>
+      </section>
+
+      <!-- Vista PROFESOR: formulario de solicitud + listado de sus reservas -->
+      <section id="panel-profesor" class="panel hidden" hidden>
+        <h3 class="section-title">Solicitar reserva</h3>
+        <form id="form-reservar" class="form form-reserva">
+          <label>
+            Espacio
+            <select id="reserva-aula" name="id_aula" required></select>
+          </label>
+          <label>
+            Materia o motivo
+            <input type="text" name="materia_motivo" required maxlength="120" placeholder="Ej: Literatura — trabajo de investigación">
+          </label>
+          <p id="hint-reserva" class="hint">Elegí el espacio en las tarjetas o en esta lista. La solicitud queda pendiente hasta que el responsable de ese espacio la confirme.</p>
+          <button type="submit" class="btn btn-primary">Enviar solicitud</button>
+        </form>
+        <p id="reserva-mensaje" class="mensaje" role="status"></p>
+
+        <h3 class="section-title">Mis solicitudes</h3>
+        <div id="lista-mis-reservas" class="lista-reservas"></div>
+        <h3 class="section-title">Problemas que informé</h3>
+        <div id="lista-mis-reportes" class="lista-reservas"></div>
+      </section>
+
+      <!-- Vista ADMINISTRADOR: alta de profesores, se guardan en Supabase -->
+      <section id="panel-admin" class="panel hidden" hidden>
+        <h3 class="section-title">Registrar profesor</h3>
+        <p class="muted">La cuenta queda guardada en Supabase y el profesor puede entrar de inmediato.</p>
+        <form id="form-profesor" class="form form-reserva">
+          <label>
+            Nombre completo
+            <input type="text" name="nombre" required placeholder="Ana Pérez">
+          </label>
+          <label>
+            Correo institucional
+            <input type="email" name="email" required placeholder="ana.perez@escuela.edu">
+          </label>
+          <label>
+            Contraseña inicial
+            <input type="password" name="password" required minlength="6" placeholder="mínimo 6 caracteres">
+          </label>
+          <button type="submit" class="btn btn-primary">Guardar profesor</button>
+        </form>
+        <p id="admin-mensaje" class="mensaje" role="status"></p>
+        <h3 class="section-title">Profesores registrados</h3>
+        <div id="lista-profesores" class="lista-reservas"></div>
+        <h3 class="section-title">Problemas informados</h3>
+        <div id="lista-reportes-admin" class="lista-reservas"></div>
+      </section>
+
+      <!-- Vista RESPONSABLE: confirma o rechaza solicitudes -->
+      <section id="panel-encargado" class="panel hidden" hidden>
+        <h3 id="titulo-solicitudes" class="section-title">Solicitudes de mi espacio</h3>
+        <p id="texto-solicitudes" class="muted">Aprobar ocupa el espacio en esa fecha y módulo. Rechazar lo deja disponible.</p>
+        <div class="tabla-wrap">
+          <table class="tabla">
+            <thead>
+              <tr>
+                <th>Fecha</th>
+                <th>Módulo</th>
+                <th>Aula</th>
+                <th>Docente</th>
+                <th>Motivo</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="tabla-solicitudes"></tbody>
+          </table>
+        </div>
+        <p id="encargado-mensaje" class="mensaje" role="status"></p>
+        <h3 class="section-title">Problemas del espacio</h3>
+        <div id="lista-reportes-espacio" class="lista-reservas"></div>
+      </section>
     </section>
   </main>
 
-  <!-- Diálogos -->
   <dialog id="dialogo-rechazo" class="dialogo">
     <form id="form-rechazo" class="form">
       <h3>Rechazar solicitud</h3>
-      <input type="hidden" name="id" id="rechazo-id">
+      <p class="muted">Contá por qué no se puede usar el espacio. El profesor va a ver este motivo.</p>
+      <input type="hidden" id="rechazo-id">
       <label>
         Motivo del rechazo
-        <textarea name="motivo" required rows="3" maxlength="300" placeholder="Indicá el motivo"></textarea>
+        <textarea name="motivo" id="rechazo-motivo" required minlength="4" maxlength="240" rows="3" placeholder="Ej: ese módulo ya hay un acto institucional"></textarea>
       </label>
       <div class="acciones">
         <button type="submit" class="btn btn-danger">Rechazar</button>

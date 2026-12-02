@@ -1,10 +1,6 @@
 # EDURESERVA
 
-Sistema de la **Escuela Técnica N.º 29** para consultar y reservar **Biblioteca**, **Auditorio** y **Aula Digital**.
-
-**Integrantes del proyecto:**
-- Axel Chambi
-- Steven Gutierrez
+Sistema de la Escuela Técnica N.º 29 para consultar y reservar **Biblioteca**, **Auditorio** y **Aula Digital**.
 
 Los datos (cuentas, aulas y reservas) están en **Supabase**, no en un archivo local.
 
@@ -13,7 +9,9 @@ Los datos (cuentas, aulas y reservas) están en **Supabase**, no en un archivo l
 | Rol | Qué hace |
 | --- | --- |
 | Profesor | Ve las aulas, elige fecha y módulo, envía una solicitud y sigue su estado. |
-| Responsable del aula digital | Aprueba o rechaza las solicitudes. Al aprobar, el aula queda ocupada. |
+| Responsable del aula digital | Aprueba o rechaza solo las solicitudes del Aula Digital y cierra sus reportes. |
+| Responsable de la biblioteca | Igual, pero únicamente para la Biblioteca. |
+| Regente (auditorio) | Igual, pero únicamente para el Auditorio. |
 | Administrador | Registra profesores nuevos. La cuenta se guarda en Supabase y ya puede entrar. |
 
 No hay registro público. Solo el administrador crea cuentas de profesores.
@@ -25,6 +23,10 @@ Contraseña de las tres: `123456`
 - Profesor: `profe@escuela.edu`
 - Administrador: `admin@escuela.edu`
 - Responsable del aula digital: `responsable@escuela.edu`
+- Responsable de la biblioteca: `biblioteca@escuela.edu`
+- Regente del auditorio: `regente@escuela.edu`
+
+Los horarios dependen del turno (mañana: 1ª a 7ª; tarde: 1ª a 6ª hora). El profesor elige el espacio y puede reportar problemas de equipos o mobiliario.
 
 ## Cómo iniciarlo en esta PC o en otra
 
@@ -70,5 +72,4 @@ La dirección de Supabase ya está en `app.py`. En otra PC no hay que crear una 
 | `index.html` | Pantalla de acceso y paneles de profesor, responsable y administrador. |
 | `styles.css` | Estilos celestes, animaciones y diseño para celular. |
 | `script.js` | Muestra cada panel según el rol y llama a la API. |
-| `escudo.png` / `escudo.svg` | Escudo de la escuela en la cabecera. |
-| `requirements.txt` | Dependencias de Python (Flask). |
+| `escudo.png` | Escudo de la escuela en la cabecera. |

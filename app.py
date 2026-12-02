@@ -31,11 +31,23 @@ SUPABASE_KEY = os.environ.get(
     "sb_publishable_8YtKOIJ-wHYeOj7dL41pAg_S2KTd4oc",
 )
 
-MODULOS_HORARIO = [
-    {"id": "M1", "etiqueta": "Módulo 1", "horario": "07:30 - 08:50"},
-    {"id": "M2", "etiqueta": "Módulo 2", "horario": "09:00 - 10:20"},
-    {"id": "M3", "etiqueta": "Módulo 3", "horario": "10:40 - 12:00"},
-    {"id": "M4", "etiqueta": "Módulo 4", "horario": "13:00 - 14:20"},
+# Módulos por turno (mañana y tarde)
+MODULOS_MANANA = [
+    {"id": "M1", "etiqueta": "1ª hora", "horario": "07:30 - 08:10"},
+    {"id": "M2", "etiqueta": "2ª hora", "horario": "08:10 - 08:50"},
+    {"id": "M3", "etiqueta": "3ª hora", "horario": "09:00 - 09:40"},
+    {"id": "M4", "etiqueta": "4ª hora", "horario": "09:40 - 10:20"},
+    {"id": "M5", "etiqueta": "5ª hora", "horario": "10:40 - 11:20"},
+    {"id": "M6", "etiqueta": "6ª hora", "horario": "11:20 - 12:00"},
+    {"id": "M7", "etiqueta": "7ª hora", "horario": "12:00 - 12:40"},
+]
+MODULOS_TARDE = [
+    {"id": "T1", "etiqueta": "1ª hora", "horario": "13:00 - 13:40"},
+    {"id": "T2", "etiqueta": "2ª hora", "horario": "13:40 - 14:20"},
+    {"id": "T3", "etiqueta": "3ª hora", "horario": "14:30 - 15:10"},
+    {"id": "T4", "etiqueta": "4ª hora", "horario": "15:10 - 15:50"},
+    {"id": "T5", "etiqueta": "5ª hora", "horario": "16:00 - 16:40"},
+    {"id": "T6", "etiqueta": "6ª hora", "horario": "16:40 - 17:20"},
 ]
 
 app = Flask(__name__, static_folder=BASE_DIR, static_url_path="")
@@ -166,12 +178,21 @@ def api_aulas():
     data = rpc("edureserva_aulas", {"p_token": token_actual()})
     if not data.get("ok"):
         return responder(data)
-    return jsonify({"ok": True, "aulas": data.get("aulas", []), "modulos": MODULOS_HORARIO})
+    return jsonify({
+        "ok": True,
+        "aulas": data.get("aulas", []),
+        "modulos_manana": MODULOS_MANANA,
+        "modulos_tarde": MODULOS_TARDE,
+    })
 
 
 @app.get("/api/modulos")
 def api_modulos():
-    return jsonify({"ok": True, "modulos": MODULOS_HORARIO})
+    return jsonify({
+        "ok": True,
+        "modulos_manana": MODULOS_MANANA,
+        "modulos_tarde": MODULOS_TARDE,
+    })
 
 
 # ---------------------------------------------------------------------------
@@ -199,12 +220,17 @@ def api_listar_reservas():
     data = rpc("edureserva_reservas", {"p_token": token_actual()})
     if not data.get("ok"):
         return responder(data)
-    return jsonify({"ok": True, "reservas": data.get("reservas", []), "modulos": MODULOS_HORARIO})
+    return jsonify({
+        "ok": True,
+        "reservas": data.get("reservas", []),
+        "modulos_manana": MODULOS_MANANA,
+        "modulos_tarde": MODULOS_TARDE,
+    })
 
 
 @app.post("/api/reservas/estado")
 def api_reservas_estado():
-    """Solo el responsable del aula digital aprueba o rechaza."""
+    """Responsables de cada espacio aprueban o rechazan."""
     if not token_actual():
         return jsonify({"ok": False, "error": "Debes iniciar sesión."}), 401
     datos = request.get_json(silent=True) or {}
@@ -216,6 +242,49 @@ def api_reservas_estado():
         "p_token": token_actual(),
         "p_id": id_reserva,
         "p_estado": str(datos.get("estado", "")).strip().lower(),
+    })
+    return responder(data)
+
+
+# ---------------------------------------------------------------------------
+# Reportes de problemas (equipos / mobiliario)
+# ---------------------------------------------------------------------------
+@app.post("/api/reportes")
+def api_crear_reporte():
+    if not token_actual():
+        return jsonify({"ok": False, "error": "Debes iniciar sesión."}), 401
+    datos = request.get_json(silent=True) or {}
+    data = rpc("edureserva_crear_reporte", {
+        "p_token": token_actual(),
+        "p_aula_id": datos.get("aula_id"),
+        "p_descripcion": str(datos.get("descripcion", "")).strip(),
+        "p_tipo": str(datos.get("tipo", "equipo")).strip().lower(),
+    })
+    return responder(data, ok_status=201)
+
+
+@app.get("/api/reportes")
+def api_listar_reportes():
+    if not token_actual():
+        return jsonify({"ok": False, "error": "Debes iniciar sesión."}), 401
+    data = rpc("edureserva_reportes", {"p_token": token_actual()})
+    if not data.get("ok"):
+        return responder(data)
+    return jsonify({"ok": True, "reportes": data.get("reportes", [])})
+
+
+@app.post("/api/reportes/resolver")
+def api_resolver_reporte():
+    if not token_actual():
+        return jsonify({"ok": False, "error": "Debes iniciar sesión."}), 401
+    datos = request.get_json(silent=True) or {}
+    try:
+        id_reporte = int(datos.get("id"))
+    except (TypeError, ValueError):
+        return jsonify({"ok": False, "error": "Identificador de reporte inválido."}), 400
+    data = rpc("edureserva_resolver_reporte", {
+        "p_token": token_actual(),
+        "p_id": id_reporte,
     })
     return responder(data)
 

@@ -25,13 +25,12 @@ from flask import Flask, jsonify, request, send_from_directory, session
 # sensible corre en funciones SQL (security definer).
 # ---------------------------------------------------------------------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://xiohuewlfgqclefspktd.supabase.co/rest/v1/").rstrip("/")
-#https://xiohuewlfgqclefspktd.supabase.co
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://xiohuewlfgqclefspktd.supabase.co").rstrip("/")
 SUPABASE_KEY = os.environ.get(
     "SUPABASE_KEY",
-    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhpb2h1ZXdsZmdxY2xlZnNwa3RkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzNTg4OTksImV4cCI6MjEwOTkzNDg5OX0.jRvaEEac8p8JzDXUy6LaOl4RH65DkFzc3wJuw9Kw9kc",
+    "sb_publishable_8YtKOIJ-wHYeOj7dL41pAg_S2KTd4oc",
 )
-#sb_publishable_8YtKOIJ-wHYeOj7dL41pAg_S2KTd4oc
+
 # Los módulos dependen del turno. El id es el que se guarda en Supabase.
 TURNOS = [
     {
@@ -471,3 +470,4 @@ def api_resolver_reporte():
 if __name__ == "__main__":
     # host 0.0.0.0 permite abrir la página desde otro dispositivo de la misma red
     app.run(host="0.0.0.0", port=5000, debug=True)
+    

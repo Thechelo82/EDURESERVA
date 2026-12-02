@@ -1,1 +1,19 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" fill="none"><rect width="120" height="80" rx="8" fill="#e0f2fe"/><rect x="20" y="20" width="15" height="45" fill="#0ea5e9" opacity="0.6"/><rect x="40" y="20" width="15" height="45" fill="#0284c7" opacity="0.7"/><rect x="60" y="20" width="15" height="45" fill="#0ea5e9" opacity="0.6"/><rect x="80" y="20" width="15" height="45" fill="#0284c7" opacity="0.7"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Biblioteca">
+  <rect width="640" height="360" fill="#d7f1fb"/>
+  <rect x="0" y="250" width="640" height="110" fill="#f7e7cf"/>
+  <rect x="40" y="70" width="150" height="210" rx="8" fill="#8d5a3c"/>
+  <rect x="52" y="86" width="126" height="22" fill="#c45c4a"/>
+  <rect x="52" y="114" width="126" height="22" fill="#2f7ea8"/>
+  <rect x="52" y="142" width="126" height="22" fill="#e0a106"/>
+  <rect x="52" y="170" width="126" height="22" fill="#3d8f6e"/>
+  <rect x="52" y="198" width="126" height="22" fill="#7a4e9a"/>
+  <rect x="52" y="226" width="126" height="22" fill="#d06a3a"/>
+  <rect x="230" y="150" width="250" height="16" rx="4" fill="#b98456"/>
+  <rect x="214" y="166" width="18" height="100" fill="#8d5a3c"/>
+  <rect x="478" y="166" width="18" height="100" fill="#8d5a3c"/>
+  <rect x="250" y="118" width="70" height="28" rx="3" fill="#ffffff"/>
+  <rect x="332" y="108" width="54" height="38" rx="3" fill="#0077b6"/>
+  <rect x="396" y="122" width="48" height="24" rx="3" fill="#ffffff"/>
+  <circle cx="520" cy="86" r="34" fill="#ffe08a"/>
+  <rect x="500" y="40" width="16" height="70" rx="6" fill="#9fd7ef"/>
+</svg>

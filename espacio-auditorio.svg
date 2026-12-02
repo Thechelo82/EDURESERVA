@@ -1,1 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 80" fill="none"><rect width="120" height="80" rx="8" fill="#e0f2fe"/><rect x="20" y="25" width="80" height="40" rx="4" fill="#0ea5e9" opacity="0.3"/><path d="M30 55 L60 30 L90 55" stroke="#0284c7" stroke-width="3" fill="none"/><circle cx="60" cy="45" r="8" fill="#0284c7"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" role="img" aria-label="Auditorio">
+  <rect width="640" height="360" fill="#e7f6fd"/>
+  <path d="M40 70 H600 V210 H40 Z" fill="#123044"/>
+  <path d="M70 90 H570 V190 H70 Z" fill="#1b4d6e"/>
+  <rect x="250" y="118" width="140" height="8" fill="#f2c14e"/>
+  <circle cx="210" cy="150" r="16" fill="#ffe08a"/>
+  <circle cx="430" cy="150" r="16" fill="#ffe08a"/>
+  <path d="M0 250 Q160 190 320 230 T640 200 V360 H0 Z" fill="#8ecae6"/>
+  <rect x="70" y="250" width="90" height="18" rx="6" fill="#0077b6"/>
+  <rect x="180" y="236" width="90" height="18" rx="6" fill="#0077b6"/>
+  <rect x="290" y="250" width="90" height="18" rx="6" fill="#0077b6"/>
+  <rect x="400" y="236" width="90" height="18" rx="6" fill="#0077b6"/>
+  <rect x="510" y="252" width="90" height="18" rx="6" fill="#0077b6"/>
+  <rect x="90" y="286" width="90" height="18" rx="6" fill="#00a8e8"/>
+  <rect x="210" y="274" width="90" height="18" rx="6" fill="#00a8e8"/>
+  <rect x="330" y="290" width="90" height="18" rx="6" fill="#00a8e8"/>
+  <rect x="450" y="276" width="90" height="18" rx="6" fill="#00a8e8"/>
+</svg>

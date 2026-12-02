@@ -29,9 +29,9 @@ SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://xiohuewlfgqclefspktd.supa
 #https://xiohuewlfgqclefspktd.supabase.co
 SUPABASE_KEY = os.environ.get(
     "SUPABASE_KEY",
-    "sb_publishable_8YtKOIJ-wHYeOj7dL41pAg_S2KTd4oc",
+    "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inhpb2h1ZXdsZmdxY2xlZnNwa3RkIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTQzNTg4OTksImV4cCI6MjEwOTkzNDg5OX0.jRvaEEac8p8JzDXUy6LaOl4RH65DkFzc3wJuw9Kw9kc",
 )
-
+#sb_publishable_8YtKOIJ-wHYeOj7dL41pAg_S2KTd4oc
 # Los módulos dependen del turno. El id es el que se guarda en Supabase.
 TURNOS = [
     {

@@ -25,7 +25,8 @@ from flask import Flask, jsonify, request, send_from_directory, session
 # sensible corre en funciones SQL (security definer).
 # ---------------------------------------------------------------------------
 BASE_DIR = os.path.dirname(os.path.abspath(__file__))
-SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://xiohuewlfgqclefspktd.supabase.co").rstrip("/")
+SUPABASE_URL = os.environ.get("SUPABASE_URL", "https://xiohuewlfgqclefspktd.supabase.co/rest/v1/").rstrip("/")
+#https://xiohuewlfgqclefspktd.supabase.co
 SUPABASE_KEY = os.environ.get(
     "SUPABASE_KEY",
     "sb_publishable_8YtKOIJ-wHYeOj7dL41pAg_S2KTd4oc",
